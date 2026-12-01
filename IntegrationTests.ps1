@@ -50,6 +50,6 @@ finally {
   $PackageDir = Join-Path $GlobalNuGetCache "vilens.msbuild"
   if (Test-Path $PackageDir) {
     $Packages = Get-ChildItem -Path $PackageDir -Filter "0.0.0-Dev.*" -Directory
-    $Packages | Remove-Item -Recurse -Force
+    $Packages | Remove-Item -Recurse -Force -ErrorAction "Continue"
   }
 }
