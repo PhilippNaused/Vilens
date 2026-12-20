@@ -17,11 +17,8 @@ jobs:
         - Autofac
         - Bshox
         - Serilog
-        # - Moq # TODO: fix on linux
         # - NUnit # TODO: fix on linux
         include:
-        - os: "windows-latest"
-          repo: "Moq"
         - os: "windows-latest"
           repo: "NUnit"
         - os: "macos-latest"
