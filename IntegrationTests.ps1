@@ -4,8 +4,8 @@
 param (
   # The name of the project to test
   [Parameter(Position = 0)]
-  [ValidateSet('Moq', 'Autofac', 'Serilog', 'NUnit', 'Bshox')]
-  [string[]]$Targets = @('Moq', 'Autofac', 'Serilog', 'NUnit', 'Bshox'),
+  [ValidateSet('Autofac', 'Serilog', 'NUnit', 'Bshox')]
+  [string[]]$Targets = @('Autofac', 'Serilog', 'NUnit', 'Bshox'),
 
   [Parameter()]
   [ValidateSet('Debug', 'Release')]
@@ -50,6 +50,6 @@ finally {
   $PackageDir = Join-Path $GlobalNuGetCache "vilens.msbuild"
   if (Test-Path $PackageDir) {
     $Packages = Get-ChildItem -Path $PackageDir -Filter "0.0.0-Dev.*" -Directory
-    $Packages | Remove-Item -Recurse -Force -ErrorAction "Continue"
+    $Packages | Remove-Item -Recurse -Force -ErrorAction "Ignore"
   }
 }

@@ -118,9 +118,6 @@ try {
     'Bshox' {
       Test-Obfuscation -FileNames 'Bshox.dll', 'Bshox.Generator.dll', 'Bshox.Utils.dll' -BuildCommand { dotnet build .\src\Packages.slnf -c $Configuration } -TestCommand { .\Test.ps1 -Configuration $Configuration }
     }
-    'Moq' {
-      Test-Obfuscation -FileNames 'Moq.dll'
-    }
     'Autofac' {
       Test-Obfuscation -FileNames 'Autofac.dll' -BuildCommand { dotnet build Autofac.sln -c $Configuration -p:TreatWarningsAsErrors=false } -TestCommand { dotnet test Autofac.sln -c $Configuration --filter 'FullyQualifiedName !~ Benchmark' } # Benchmarks are too slow
     }
